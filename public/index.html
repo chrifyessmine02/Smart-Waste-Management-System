@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartWaste Management System</title>
+  <!-- Tailwind CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body>
+<div id="root"></div>
+<!-- React and ReactDOM -->
+<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+<!-- React Router -->
+<script src="https://cdn.jsdelivr.net/npm/react-router-dom@6.4.3/dist/umd/react-router-dom.min.js"></script>
+<!-- Chart.js and react-chartjs-2 -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-chartjs-2@5.2.0/dist/index.umd.min.js"></script>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js"></script>
+<!-- Babel for JSX -->
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.22.9/babel.min.js"></script>
+<!-- Your App Scripts -->
+<script src="/static/js/bundle.js"></script>
+
+<script type="text/babel" src="../src/service/firebase.js"></script>
+<script type="text/babel" src="../src/components/Home.js"></script>
+<script type="text/babel" src="../src/components/LoginAdmin.js"></script>
+<script type="text/babel" src="../src/components/LoginUser.js"></script>
+<script type="text/babel" src="../src/components/AdminDashboard.js"></script>
+<script type="text/babel" src="../src/components/CollectorDashboard.css"></script>
+<script type="text/babel" src="../src/App.js"></script>
+<script type="text/babel">
+  import ReactDOM from "react-dom/client";
+
+  const { createRoot } = ReactDOM;
+  const root = createRoot(document.getElementById('root'));
+  root.render(<App />);
+</script>
+</body>
+</html>
