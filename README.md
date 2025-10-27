@@ -1,70 +1,52 @@
-# Getting Started with Create React App
+# Smart Waste Management System using IoT
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## Overview
 
-## Available Scripts
+This project presents an IoT-based system for optimizing waste collection and monitoring.  
+It leverages sensors, cloud integration, and data analytics to provide real-time visibility into waste bin status, enabling more efficient collection and reducing environmental impact.
 
-In the project directory, you can run:
+## Objectives
 
-### `npm start`
+- Monitor waste levels and weight in real time.  
+- Notify collection teams automatically when bins are full.  
+- Optimize collection routes and schedules.  
+- Support scalable deployment for various environments (cities, campuses, corporate sites).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## System Architecture
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### 1. Perception Layer
+- **Ultrasonic Sensor**: Measures the waste level.  
+- **Load Cell Sensor**: Measures the weight of the waste.  
+- **Microcontroller (ESP8266 / NodeMCU)**: Collects and processes sensor data.
 
-### `npm test`
+### 2. Network Layer
+- **Wi-Fi Communication (ESP8266)**: Sends sensor data to the cloud.  
+- **HTTP Protocol**: Ensures secure and reliable communication.  
+- **Cloud Platform (Firebase)**: Stores bin data and manages notifications.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 3. Application Layer
+- **Web Dashboard**: Displays bin status and analytics for administrators.  
+- **Notification System**: Alerts collection teams when bins reach threshold levels.  
+- **Data Analytics**: Provides insights into waste generation trends.
 
-### `npm run build`
+## Hardware Components
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Component | Function | Quantity | Notes |
+|------------|-----------|-----------|--------|
+| Ultrasonic Sensor | Detects waste level | 1 per bin | Mounted at top |
+| Load Cell | Measures waste weight | 1 per bin | Under bin base |
+| ESP8266 (NodeMCU) | Processes and transmits data | 1 per bin | Wi-Fi enabled |
+| LCD 1602 (I2C) | Local display for bin status | Optional | Real-time info |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Software Components
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- **Microcontroller firmware**: Reads sensor data and transmits to cloud.
+- **Cloud service (Firebase)**: Real-time database and hosting.
+- **Web application**: Monitors bin states and generates alerts.
 
-### `npm run eject`
+## Data Flow
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+1. Sensors detect waste level and weight.  
+2. ESP8266 processes data and sends it via HTTP to Firebase.  
+3. Firebase updates the dashboard and triggers notifications if thresholds are exceeded.  
+4. Authorized users access data through the web interface.
